@@ -1,18 +1,18 @@
 import axios from 'axios'
 import { toast } from 'sonner'
+import { TriangleAlert } from 'lucide-react'
 
 import store from '@/store'
 import { appEnv } from '@/constants'
 import type { ReqMethod } from '@/types'
 import { logout } from '@/store/slices/auth-slice'
-import { TriangleAlert } from 'lucide-react'
 
 export const performLogout = () => {
   store.dispatch(logout())
   window.location.href = '/'
 }
 
-const axiosInstance = axios.create({
+export const axiosInstance = axios.create({
   baseURL: appEnv.BACKEND_BASE_URL,
 })
 
